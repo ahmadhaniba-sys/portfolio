@@ -648,6 +648,37 @@ function setupField() {
   }).observe(hero);
 }
 
+function setupReach() {
+  const reach = $("#reach");
+  const num = $("#reach-num");
+  const fill = $("#reach-fill");
+  const TARGET = 600;
+  const DURATION = 1300;
+
+  const show = (progress) => {
+    num.textContent = `${Math.round(TARGET * progress)}K`;
+    fill.style.transform = `scaleX(${progress})`;
+  };
+
+  if (reducedMotion) {
+    show(1);
+    reach.classList.add("is-done");
+    return;
+  }
+
+  let start = 0;
+  function tick(time) {
+    start ||= time;
+    const t = Math.min(1, (time - start) / DURATION);
+    show(t === 1 ? 1 : 1 - Math.pow(2, -10 * t));
+    if (t < 1) requestAnimationFrame(tick);
+    else reach.classList.add("is-done");
+  }
+
+  document.fonts.ready.then(() => setTimeout(() => requestAnimationFrame(tick), 250));
+}
+
+setupReach();
 setupContact();
 setupBrowser();
 setupGames();

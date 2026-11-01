@@ -200,6 +200,88 @@ h2 {
 
 .hero-inner .eyebrow { font-weight: 400; line-height: 1.6; }
 
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.reach {
+  display: inline-flex;
+  flex-direction: column;
+  margin-bottom: clamp(28px, 5vh, 48px);
+}
+
+.reach-row {
+  display: flex;
+  align-items: baseline;
+  gap: clamp(12px, 1.6vw, 22px);
+  margin-top: 10px;
+}
+
+.reach-count {
+  display: inline-grid;
+  font-family: var(--display);
+  font-weight: 300;
+  font-size: clamp(56px, 10vw, 152px);
+  line-height: 0.95;
+  letter-spacing: -0.05em;
+  font-variant-numeric: tabular-nums;
+  color: var(--white);
+}
+
+.reach-ghost,
+.reach-live { grid-area: 1 / 1; white-space: nowrap; }
+.reach-ghost { visibility: hidden; }
+
+.reach-live {
+  background: linear-gradient(105deg, var(--white) 42%, var(--ash) 50%, var(--white) 58%) 100% 0 / 300% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.reach-plus {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(0.18em) scale(0.6);
+  transition: opacity 0.35s ease, transform 0.45s cubic-bezier(0.2, 1.6, 0.4, 1);
+}
+
+.reach.is-done .reach-plus { opacity: 1; transform: none; }
+.reach.is-done .reach-live { animation: shine 1.1s ease 0.15s both; }
+
+@keyframes shine {
+  from { background-position: 100% 0; }
+  to { background-position: 0 0; }
+}
+
+.reach-unit {
+  font-family: var(--mono);
+  font-size: clamp(12px, 1.1vw, 15px);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--bone);
+}
+
+.reach-bar {
+  display: block;
+  height: 1px;
+  margin-top: 18px;
+  background: var(--line-strong);
+}
+
+.reach-bar i {
+  display: block;
+  height: 100%;
+  background: var(--white);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
 .hero-actions {
   display: flex;
   flex-wrap: wrap;
@@ -737,5 +819,6 @@ h2 {
   html { scroll-behavior: auto; }
   .reveal, .meta > * { opacity: 1; transform: none; transition: none; }
   .frame-state.is-waiting .frame-sigil { animation: none; }
+  .reach.is-done .reach-live { animation: none; }
   * { transition-duration: 0.01ms !important; }
 }
