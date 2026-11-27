@@ -130,6 +130,36 @@ const SYSTEMS = [
     cat: "Interface",
   },
   {
+    id: "rogue-customize",
+    clip: "rogue-customize",
+    title: "Customization",
+    cat: "Rogue",
+  },
+  {
+    id: "rogue-clothing",
+    clip: "rogue-clothing",
+    title: "Clothing",
+    cat: "Rogue",
+  },
+  {
+    id: "rogue-missions",
+    clip: "rogue-missions",
+    title: "Missions",
+    cat: "Rogue",
+  },
+  {
+    id: "rogue-movement",
+    clip: "rogue-movement",
+    title: "Movement",
+    cat: "Rogue",
+  },
+  {
+    id: "rogue-index",
+    clip: "rogue-index",
+    title: "Index",
+    cat: "Rogue",
+  },
+  {
     id: "rogue-light-carried-slow",
     clip: "rogue-light-carried-slow",
     title: "A Light Carried Slow",
