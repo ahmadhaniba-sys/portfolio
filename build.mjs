@@ -17,7 +17,7 @@ mkdirSync(`${OUT}/clips`, { recursive: true });
 
 for (const file of FILES) place(file, `${OUT}/${file}`);
 
-for (const folder of ["servers", "games"]) {
+for (const folder of ["servers"]) {
   mkdirSync(`${OUT}/${folder}`, { recursive: true });
   for (const name of readdirSync(folder)) place(`${folder}/${name}`, `${OUT}/${folder}/${name}`);
 }
